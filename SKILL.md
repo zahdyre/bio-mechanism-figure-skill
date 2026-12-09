@@ -36,6 +36,13 @@ must be layered, editable, and re-exportable.
 
 ## Workflow (follow in order; save partial deliverables early)
 
+`$SKILL_DIR` is the directory containing this SKILL.md. In the evaluation
+environment the Skill is installed at `/skills/weekly-skill`; verify with
+`ls /skills/weekly-skill/scripts/render_svg.py`. If that path is missing,
+locate the scripts with `find / -name render_svg.py 2>/dev/null | head -5`
+and use the directory containing them. Then run every command below with
+that directory.
+
 Step 0 — Read the task.
 Read `/input/case.json`, the case `task.md`, and every file under
 `/input/artifacts/` — especially `figure-workorder.json`, the authoritative
