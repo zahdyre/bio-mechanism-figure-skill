@@ -1,0 +1,120 @@
+{
+  "schema_version": "biological-mechanism-scene/v1",
+  "title": "EXAMPLE — EGFR-RAS-MAPK signaling (illustrative format demo)",
+  "case_id": "example-only",
+  "note": "EXAMPLE SCENE: evidence fields are placeholders showing the required format. In real cases, quotes come verbatim from the provided materials. Not a case answer.",
+  "canvas": {"width_px": 1600, "height_px": 1200},
+  "compartments": [
+    {"id": "extracellular", "label": "Extracellular space", "x": 80, "y": 40, "w": 1440, "h": 180},
+    {"id": "membrane", "label": "Plasma membrane", "x": 80, "y": 240, "w": 1440, "h": 90},
+    {"id": "cytoplasm", "label": "Cytoplasm", "x": 80, "y": 350, "w": 1440, "h": 500},
+    {"id": "nucleus", "label": "Nucleus", "x": 1080, "y": 390, "w": 380, "h": 380}
+  ],
+  "entities": [
+    {
+      "id": "EGF", "display": "EGF", "kind": "small_molecule",
+      "compartment": "extracellular", "x": 400, "y": 130, "w": 80, "h": 80,
+      "shape": "circle", "fill": "#FAD7A0", "species": "Homo sapiens",
+      "evidence": {"quote": "EXAMPLE placeholder — replace with verbatim quote from the case material.", "source": "example-only.md", "locator": "illustrative"}
+    },
+    {
+      "id": "EGFR", "display": "EGFR", "kind": "protein",
+      "compartment": "membrane", "x": 400, "y": 285, "w": 200, "h": 56,
+      "fill": "#F2F7FC", "species": "Homo sapiens", "canonical_id": "HGNC:3236",
+      "notes": "EXAMPLE: receptor spans the membrane band per layout rules.",
+      "evidence": {"quote": "EXAMPLE placeholder — replace with verbatim quote from the case material.", "source": "example-only.md", "locator": "illustrative"}
+    },
+    {
+      "id": "GRB2", "display": "GRB2", "kind": "protein",
+      "compartment": "cytoplasm", "x": 400, "y": 430, "w": 150, "h": 56,
+      "fill": "#F2F7FC",
+      "evidence": {"quote": "EXAMPLE placeholder — replace with verbatim quote from the case material.", "source": "example-only.md", "locator": "illustrative"}
+    },
+    {
+      "id": "SOS", "display": "SOS", "kind": "protein",
+      "compartment": "cytoplasm", "x": 560, "y": 430, "w": 150, "h": 56,
+      "fill": "#F2F7FC",
+      "evidence": {"quote": "EXAMPLE placeholder — replace with verbatim quote from the case material.", "source": "example-only.md", "locator": "illustrative"}
+    },
+    {
+      "id": "RAS", "display": "RAS", "kind": "protein",
+      "compartment": "cytoplasm", "x": 400, "y": 600, "w": 150, "h": 56,
+      "fill": "#F2F7FC",
+      "evidence": {"quote": "EXAMPLE placeholder — replace with verbatim quote from the case material.", "source": "example-only.md", "locator": "illustrative"}
+    },
+    {
+      "id": "RAF", "display": "RAF", "kind": "protein",
+      "compartment": "cytoplasm", "x": 560, "y": 600, "w": 150, "h": 56,
+      "fill": "#F2F7FC",
+      "evidence": {"quote": "EXAMPLE placeholder — replace with verbatim quote from the case material.", "source": "example-only.md", "locator": "illustrative"}
+    },
+    {
+      "id": "MEK", "display": "MEK", "kind": "protein",
+      "compartment": "cytoplasm", "x": 720, "y": 600, "w": 150, "h": 56,
+      "fill": "#F2F7FC",
+      "evidence": {"quote": "EXAMPLE placeholder — replace with verbatim quote from the case material.", "source": "example-only.md", "locator": "illustrative"}
+    },
+    {
+      "id": "ERK", "display": "ERK", "kind": "protein",
+      "compartment": "cytoplasm", "x": 880, "y": 600, "w": 150, "h": 56,
+      "fill": "#F2F7FC",
+      "evidence": {"quote": "EXAMPLE placeholder — replace with verbatim quote from the case material.", "source": "example-only.md", "locator": "illustrative"}
+    },
+    {
+      "id": "ELK1", "display": "ELK1", "kind": "protein",
+      "compartment": "nucleus", "x": 1270, "y": 580, "w": 150, "h": 56,
+      "fill": "#F2F7FC",
+      "evidence": {"quote": "EXAMPLE placeholder — replace with verbatim quote from the case material.", "source": "example-only.md", "locator": "illustrative"}
+    }
+  ],
+  "edges": [
+    {"id": "e1", "from": "EGF", "to": "EGFR", "kind": "activation",
+     "color": "#C0392B", "style": "solid",
+     "evidence": {"quote": "EXAMPLE placeholder — replace with verbatim quote.", "source": "example-only.md", "locator": "illustrative"}},
+    {"id": "e2", "from": "EGFR", "to": "GRB2", "kind": "recruitment",
+     "color": "#6E6E6E", "style": "solid",
+     "evidence": {"quote": "EXAMPLE placeholder — replace with verbatim quote.", "source": "example-only.md", "locator": "illustrative"}},
+    {"id": "e3", "from": "GRB2", "to": "SOS", "kind": "recruitment",
+     "color": "#6E6E6E", "style": "solid",
+     "evidence": {"quote": "EXAMPLE placeholder — replace with verbatim quote.", "source": "example-only.md", "locator": "illustrative"}},
+    {"id": "e4", "from": "SOS", "to": "RAS", "kind": "activation",
+     "color": "#C0392B", "style": "solid",
+     "evidence": {"quote": "EXAMPLE placeholder — replace with verbatim quote.", "source": "example-only.md", "locator": "illustrative"}},
+    {"id": "e5", "from": "RAS", "to": "RAF", "kind": "activation",
+     "color": "#C0392B", "style": "solid",
+     "evidence": {"quote": "EXAMPLE placeholder — replace with verbatim quote.", "source": "example-only.md", "locator": "illustrative"}},
+    {"id": "e6", "from": "RAF", "to": "MEK", "kind": "phosphorylation",
+     "color": "#7D3C98", "style": "solid",
+     "evidence": {"quote": "EXAMPLE placeholder — replace with verbatim quote.", "source": "example-only.md", "locator": "illustrative"}},
+    {"id": "e7", "from": "MEK", "to": "ERK", "kind": "phosphorylation",
+     "color": "#7D3C98", "style": "solid",
+     "evidence": {"quote": "EXAMPLE placeholder — replace with verbatim quote.", "source": "example-only.md", "locator": "illustrative"}},
+    {"id": "e8", "from": "ERK", "to": "ELK1", "kind": "activation",
+     "color": "#C0392B", "style": "solid", "label": "activates",
+     "evidence": {"quote": "EXAMPLE placeholder — replace with verbatim quote.", "source": "example-only.md", "locator": "illustrative"}},
+    {"id": "e9", "from": "ERK", "to": "SOS", "kind": "inhibition",
+     "color": "#2471A3", "style": "dotted", "strength": "uncertain",
+     "uncertainty": "EXAMPLE: negative feedback drawn dotted because the illustrative source hedges.",
+     "evidence": {"quote": "EXAMPLE placeholder — replace with verbatim quote.", "source": "example-only.md", "locator": "illustrative"}}
+  ],
+  "legend": [
+    {"id": "lg1", "item": "activation", "symbol": "arrow", "colors": ["#C0392B"],
+     "mapped_from": "edge kind activation (e1,e4,e5,e8)"},
+    {"id": "lg2", "item": "inhibition; dotted = uncertain", "symbol": "tbar", "colors": ["#2471A3"],
+     "mapped_from": "edge kind inhibition (e9)"},
+    {"id": "lg3", "item": "phosphorylation", "symbol": "circle", "colors": ["#7D3C98"],
+     "mapped_from": "edge kind phosphorylation (e6,e7)"},
+    {"id": "lg4", "item": "recruitment", "symbol": "arrow", "colors": ["#6E6E6E"],
+     "mapped_from": "edge kind recruitment (e2,e3)"},
+    {"id": "lg5", "item": "protein", "symbol": "node", "colors": ["#F2F7FC"],
+     "mapped_from": "entity kind protein node fill"},
+    {"id": "lg6", "item": "ligand / small molecule", "symbol": "node", "colors": ["#FAD7A0"],
+     "mapped_from": "entity kind small_molecule node fill"},
+    {"id": "lg7", "item": "italic = gene, roman = protein", "symbol": "text_style", "colors": ["#111111"],
+     "mapped_from": "label typography convention"}
+  ],
+  "chart": null,
+  "sources": [
+    {"file": "example-only.md", "sha256": "0000000000000000000000000000000000000000000000000000000000000000", "kind": "illustrative"}
+  ]
+}
