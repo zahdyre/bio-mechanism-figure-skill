@@ -73,12 +73,13 @@ edges connect by node id — the renderer draws the geometry.
 
 Step 4 — Charts.
 If the case is a chart, follow `references/data-encoding.md`: build
-`scene.chart` and `data_series` only from the actual source data read from
+`scene.chart` (with its `series`) only from the actual source data read from
 the files (values, units, error bars, significance markers). Map color/size/
 line width to data channels and declare each mapping in the legend.
 
 Step 5 — Render the SVG.
-Run: `python3 $SKILL_DIR/scripts/render_svg.py work/scene.json output/figure.svg`
+Run: `mkdir -p /app/work /app/output`, then
+`python3 $SKILL_DIR/scripts/render_svg.py /app/work/scene.json /app/output/figure.svg`
 (`$SKILL_DIR` = directory containing this SKILL.md; use `python` if
 `python3` is absent). The script emits layered groups
 (`layer-compartments`, `layer-edges`, `layer-entities`, `layer-labels`,
@@ -86,20 +87,21 @@ Run: `python3 $SKILL_DIR/scripts/render_svg.py work/scene.json output/figure.svg
 and a legend built from the encodings used.
 
 Step 6 — Export PNG/PDF.
-Run: `python3 $SKILL_DIR/scripts/export_previews.py work/scene.json output/figure.svg output/`
+Run: `python3 $SKILL_DIR/scripts/export_previews.py /app/work/scene.json /app/output/figure.svg /app/output/`
 It tries cairosvg → rsvg-convert → headless chromium, and falls back to
 matplotlib rendering from the same scene JSON; it writes
 `export_report.json` stating which engine produced each file.
 
 Step 7 — Verify (mandatory gate).
-Run: `python3 $SKILL_DIR/scripts/verify_artifacts.py work/scene.json output/`
+Run: `python3 $SKILL_DIR/scripts/verify_artifacts.py /app/work/scene.json /app/output/`
 Fix every error and re-run until it passes. Keep `verification.json` and
 `provenance.md` (generated from scene evidence). Then INSPECT PIXELS: open
-`output/figure.png` with the image viewer and check visually — overlapping
-labels, text clipped at canvas edges, arrowheads/markers rendering, legend
-swatches matching the colors on the figure. Fix the scene/SVG and re-export
-until clean; record what you inspected in `compliance_checks`. Never hand
-over a figure that did not pass both the script and the visual check.
+`/app/output/figure.png` with the image viewer and check visually —
+overlapping labels, text clipped at canvas edges, arrowheads/markers
+rendering, legend swatches matching the colors on the figure. Fix the
+scene/SVG and re-export until clean; record what you inspected in
+`compliance_checks`. Never hand over a figure that did not pass both the
+script and the visual check.
 
 Step 8 — Assemble results.
 Follow `references/output-contract.md`: write `/app/output/result.json`
